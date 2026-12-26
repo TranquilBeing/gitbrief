@@ -1,0 +1,58 @@
+{
+  "name": "gitbrief",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript CLI and library that turns git commit history into standup updates, Keep-a-Changelog release notes, PR briefs, and repository analytics.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yohan K <TranquilBeing>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TranquilBeing/gitbrief.git"
+  },
+  "homepage": "https://github.com/TranquilBeing/gitbrief#readme",
+  "bugs": {
+    "url": "https://github.com/TranquilBeing/gitbrief/issues"
+  },
+  "keywords": [
+    "git",
+    "changelog",
+    "conventional-commits",
+    "standup",
+    "pull-request",
+    "cli",
+    "productivity",
+    "typescript",
+    "developer-tools"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "gitbrief": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
